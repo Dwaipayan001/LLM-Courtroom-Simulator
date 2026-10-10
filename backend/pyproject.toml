@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-courtroom-simulator"
+version = "0.2.0"
+description = "A Deep Agents courtroom simulation exposed through FastAPI"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "deepagents>=0.5.3,<0.6",
+  "fastapi>=0.136,<0.137",
+  "uvicorn[standard]>=0.44,<0.45",
+  "pydantic>=2.12,<3",
+  "python-dotenv>=1.0,<2",
+  "langchain>=1.2,<1.3",
+  "langgraph>=1.1,<1.2",
+  "langchain-community>=0.4,<0.5",
+  "langchain-text-splitters>=1.1,<2",
+  "langchain-openai>=1.2,<1.3",
+  "faiss-cpu>=1.13,<2",
+  "pypdf>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28,<0.29",
+  "pytest>=8.4,<9",
+  "ruff>=0.15,<0.16",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["courtroom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

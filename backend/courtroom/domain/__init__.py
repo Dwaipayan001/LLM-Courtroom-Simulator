@@ -1,0 +1,1 @@
+"""Typed courtroom domain objects."""
